@@ -1,5 +1,5 @@
 // publish/ subscribe
-// publiser sends a message
+// publisher sends a message
 // subscriber listens and receives the messages
 // channel is the topic name both sides use
 
@@ -15,18 +15,18 @@ const channel = "demo:notifications";
 async function run() {
   // needs two clients
   // one client will be to publish and second one to subscribe
-  const publiser = createClient({ url: redisUrl });
+  const publisher = createClient({ url: redisUrl });
   const subscriber = createClient({ url: redisUrl });
 
-  await publiser.connect();
+  await publisher.connect();
   await subscriber.connect();
 
-  console.log("publiser connected");
+  console.log("publisher connected");
   console.log("subscriber connected");
-  console.log("ping ->", await publiser.ping());
+  console.log("ping ->", await publisher.ping());
   console.log("subscriber listens");
 
-  // subcriber must be active before publish
+  // subscriber must be active before publish
 
   await subscriber.subscribe(channel, (message) => {
     const data = JSON.parse(message);
@@ -37,22 +37,22 @@ async function run() {
 
   console.log("subscribed to channel", channel);
 
-  console.log("publiser is now sending event");
+  console.log("publisher is now sending event");
 
   const event = {
     title: "redis course",
     message: "pub/sub demo",
   };
 
-  const receivers = await publiser.publish(channel, JSON.stringify(event));
-  console.log("publisehed event");
+  const receivers = await publisher.publish(channel, JSON.stringify(event));
+  console.log("published event");
   console.log("active subscribers", receivers);
 
   await new Promise((resolve) => setTimeout(resolve, 300));
 
   await subscriber.unsubscribe(channel);
   await subscriber.quit();
-  await publiser.quit();
+  await publisher.quit();
 
   console.log("pub/sub demo done");
 }

@@ -16,11 +16,11 @@ export async function publishNotificationController(
       createdAt: new Date().toISOString(),
     };
 
-    // publiser is going to publish
+    // publisher is going to publish
     await publishNotification(notification);
 
     res.status(201).json({
-      sucess: true,
+      success: true,
       message: "notification published successfully",
       data: {
         id: notification.id,

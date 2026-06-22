@@ -3,7 +3,7 @@ import { createClient } from "redis";
 import { redisClient } from "../redis/client";
 
 const notification_channel = "notifications";
-const redisUrl = process.env.REDIS_URL || "redis://localhost:6380";
+const redisUrl = process.env.REDIS_URL || "redis://localhost:6379";
 
 export interface NotificationsPayload {
   id: string;
